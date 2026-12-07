@@ -35,6 +35,7 @@ figcaption{font-size:14px;opacity:.7;margin-top:8px}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
 #lb.on{display:flex}#lb img{max-width:94vw;max-height:90vh;border-radius:10px}
 .gshot{margin:18px 0 6px}
+ol{padding-left:22px}ol li{margin:6px 0}
 table.keys{width:100%;border-collapse:collapse;font-size:15px}
 table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.10)}
 table.keys th{opacity:.6;font-weight:600}
@@ -68,9 +69,25 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
 
 <section><h2>3. Sign in</h2>
 <p>Choose <b>Xtream Codes</b>, <b>M3U playlist</b> or <b>MAG portal</b> at the top, then fill in the details from your provider and choose <b>Sign in</b>.</p>
-<p><b>Typing with the remote is slow? Use your phone.</b> Scan the QR code with your phone's camera (the phone must be on the same Wi-Fi as the TV), enter the 4-digit code shown on the TV, then type or paste your details on the phone. They go straight to the TV over your home network, never to us.</p>
+<p>Typing with the remote is slow, so you can also <a href="#phone">sign in from your phone</a> (see below).</p>
 <figure class="gshot"><a href="screens/03-sign-in.jpg" class="shot"><img src="screens/03-sign-in-small.jpg" alt="Sign in on the TV, or with your phone" loading="lazy" width="960" height="540"></a><figcaption>Sign in on the TV, or with your phone</figcaption></figure>
 <p>The first time, loading your channels, films and series can take a little while. After that, the app opens quickly.</p></section>
+
+<section id="phone"><h2>Sign in from your phone (QR code)</h2>
+<p>The easiest way to enter long addresses and passwords: type or paste them on your phone instead.</p>
+<figure class="gshot"><a href="screens/phone-setup.jpg" class="shot"><img src="screens/phone-setup-small.jpg" alt="The TV's QR code, and the page on the phone" loading="lazy" width="855" height="471"></a>
+<figcaption>Left: the TV's sign-in screen. Right: the page that opens on your phone, and what it shows once sent.</figcaption></figure>
+<ol>
+<li>Make sure your phone is on the <b>same Wi-Fi</b> as your TV.</li>
+<li>On the TV's sign-in screen, look at <b>Or use your phone</b> on the right. It shows a QR code and a 4-digit code.</li>
+<li>Open your phone's <b>camera</b>, point it at the QR code and tap the link that appears. (No QR scanner? Type the address shown under the QR code, such as <code>192.168.1.20:8080</code>, into your phone's browser.)</li>
+<li>On your phone, choose <b>Xtream</b>, <b>M3U link</b> or <b>MAG portal</b>, then type or paste the details from your provider. Copying them straight from your provider's email or message avoids typing mistakes.</li>
+<li>Enter the <b>4-digit code</b> shown on your TV and tap <b>Send to TV</b>.</li>
+<li>Your phone shows <b>Sent ✓</b> and the TV signs in by itself. You can close the page on your phone.</li>
+</ol>
+<p><b>Good to know:</b> the phone page only works while the TV's sign-in screen is open. The code changes after every send, and after 5 wrong tries, so only someone who can see your TV can use it. Your details go straight from your phone to your TV over your home Wi-Fi, never to us.</p>
+<p><b>Page won't open?</b> Check both are on the same Wi-Fi (not mobile data or a guest network), and that the TV is still on the sign-in screen.</p>
+</section>
 
 <section><h2>4. Live TV</h2>
 <ul>
@@ -98,6 +115,7 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
 <section><h2>Something not working?</h2>
 <ul>
 <li><b>"Provider's server is offline":</b> your provider's server isn't answering. Try again later, or contact your provider.</li>
+<li><b>The phone page won't open:</b> make sure your phone is on the same Wi-Fi as the TV, not mobile data or a guest network, and that the TV is on the sign-in screen.</li>
 <li><b>Sign-in fails:</b> check each detail exactly as your provider sent it, including <code>http://</code> and the port number (for example <code>:8080</code>).</li>
 <li><b>A channel or film won't play:</b> try again in a minute. If it still fails, the problem is usually with the provider's stream: contact them.</li>
 <li><b>"No sound: this audio format isn't supported":</b> the stream uses an audio format this device can't play. If the film has another audio language, choose it from the menu.</li>
