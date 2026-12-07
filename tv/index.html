@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Sign in on your TV · BE IPTV Player</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#08080b;color:#f2f2f5;font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.glow{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(40% 35% at 35% 30%,rgba(70,110,255,.22),transparent 70%),
+ radial-gradient(35% 30% at 65% 35%,rgba(150,80,220,.18),transparent 70%)}
+main{max-width:520px;margin:0 auto;padding:36px 20px 60px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:15px;color:#fff}
+.brand span{font-weight:400;opacity:.7}
+h1{font-size:30px;line-height:1.2;margin:18px 0 6px}
+.sub{opacity:.7;margin:0 0 20px}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);margin:0 0 18px}
+.tabs button{flex:1;border:0;border-radius:999px;padding:10px 6px;background:none;color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tabs button.on{background:#fff;color:#000}
+label{display:block;font-size:14px;opacity:.75;margin:14px 0 6px 6px}
+input{width:100%;padding:14px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:16px}
+input:focus{outline:none;border-color:#fff}
+.go{width:100%;margin-top:22px;padding:15px;border:0;border-radius:999px;background:#fff;color:#000;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.go:disabled{opacity:.5}
+.msg{margin-top:16px;min-height:24px}
+.err{color:#ff8a80}.ok{color:#9be59b}
+.note{font-size:14px;opacity:.6;margin-top:26px}
+.hide{display:none}
+</style></head><body><div class="glow"></div><main>
+<div class="brand">BE IPTV <span>PLAYER</span></div>
+<div id="nokey" class="hide"><h1>Scan the code on your TV</h1>
+<p class="sub">Open BE IPTV Player on your TV and scan the QR code on its sign-in screen with your phone's camera.</p></div>
+<form id="f" class="hide" autocomplete="off">
+<h1>Sign in on your TV</h1>
+<p class="sub">Enter the details your IPTV provider gave you. They're encrypted here on your phone and only your TV can unlock them.</p>
+<div class="tabs"><button type="button" data-m="xtream" class="on">Xtream Codes</button><button type="button" data-m="m3u">M3U playlist</button><button type="button" data-m="mag">MAG portal</button></div>
+<div data-for="xtream"><label>Server address</label><input id="server" inputmode="url" placeholder="e.g. http://example.com:8080">
+<label>Username</label><input id="user" autocapitalize="none"><label>Password</label><input id="pass" type="password"></div>
+<div data-for="m3u" class="hide"><label>Playlist address (M3U)</label><input id="m3u" inputmode="url" placeholder="http://…">
+<label>Programme guide address (XMLTV, optional)</label><input id="epg" inputmode="url"></div>
+<div data-for="mag" class="hide"><label>Portal address</label><input id="portal" inputmode="url" placeholder="e.g. http://example.com/c/">
+<label>MAC address (as shown on your TV)</label><input id="mac" autocapitalize="characters" placeholder="00:1A:79:…"></div>
+<button class="go" id="go">Send to my TV</button>
+<div class="msg" id="msg"></div>
+<p class="note">Your login goes through our relay only in encrypted form: we can't read it, and it's deleted as soon as your TV collects it (or after 10 minutes). <a href="../privacy.html" style="color:#9fc0ff">Privacy Policy</a></p>
+</form>
+</main>
+<script src="nacl-fast.min.js"></script>
+<script>
+'use strict';
+// On the published site the relay is the Cloudflare Worker; a local test copy (plain http) uses its own server.
+var RELAY = location.protocol === 'http:' ? location.origin : 'https://beiptv-link.beiptvplayer.workers.dev';
+var h = location.hash.slice(1).split('.'), key = (h[0] || '').toLowerCase(), mac = (h[1] || '').toUpperCase();
+var $ = function (id) { return document.getElementById(id); };
+if (!/^[0-9a-f]{64}$/.test(key)) { $('nokey').classList.remove('hide'); }
+else {
+  $('f').classList.remove('hide');
+  if (/^[0-9A-F]{12}$/.test(mac)) $('mac').value = mac.match(/../g).join(':');
+  var mode = 'xtream';
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.onclick = function () {
+      mode = b.dataset.m;
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      document.querySelectorAll('[data-for]').forEach(function (d) { d.classList.toggle('hide', d.dataset.for !== mode); });
+      say('');
+    };
+  });
+  $('f').onsubmit = function (e) { e.preventDefault(); send(); };
+}
+function say(t, cls) { var m = $('msg'); m.textContent = t; m.className = 'msg ' + (cls || ''); }
+function v(id) { return $(id).value.trim(); }
+function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+function b64(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
+function send() {
+  var acc;
+  if (mode === 'xtream') {
+    if (!v('server') || !v('user') || !v('pass')) return say('Fill in the server address, username and password.', 'err');
+    acc = { type: 'xtream', server: v('server'), user: v('user'), pass: v('pass') };
+  } else if (mode === 'm3u') {
+    if (!/^https?:\/\//i.test(v('m3u'))) return say('Enter the playlist address, starting with http:// or https://', 'err');
+    acc = { type: 'm3u', m3u: v('m3u'), epg: v('epg') };
+  } else {
+    var hx = v('mac').toUpperCase().replace(/[^0-9A-F]/g, '');
+    if (!v('portal')) return say('Enter the portal address your provider gave you.', 'err');
+    if (hx.length !== 12) return say('The MAC address should look like 00:1A:79:12:34:56.', 'err');
+    acc = { type: 'mag', server: v('portal'), user: hx.match(/../g).join(':') };
+  }
+  if (!window.crypto || !crypto.subtle) return say("This browser can't encrypt your details. Try another browser.", 'err');
+  $('go').disabled = true; say('Sending…');
+  var k = new Uint8Array(key.match(/../g).map(function (b) { return parseInt(b, 16); }));
+  var nonce = nacl.randomBytes(24);
+  var box = nacl.secretbox(new TextEncoder().encode(JSON.stringify(acc)), nonce, k);
+  var all = new Uint8Array(24 + box.length); all.set(nonce); all.set(box, 24);
+  crypto.subtle.digest('SHA-256', new TextEncoder().encode('beiptv-link-id:' + key)).then(function (d) {
+    return fetch(RELAY + '/v1/' + hex(d).slice(0, 32), { method: 'POST', body: b64(all), headers: { 'Content-Type': 'text/plain' } });
+  }).then(function (r) {
+    if (!r.ok) throw new Error('relay ' + r.status);
+    say('Sent. Your TV will sign in in a few seconds.', 'ok');
+  }).catch(function () {
+    $('go').disabled = false; say("Couldn't send it. Check your phone's internet connection and try again.", 'err');
+  });
+}
+</script>
+</body></html>
