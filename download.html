@@ -2,83 +2,116 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Download · BE IPTV Player</title><style>
 *{box-sizing:border-box}
-html{scrollbar-gutter:stable;overflow-y:scroll}
-body{margin:0;background:#08080b;color:#f2f2f5;font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-.glow{position:fixed;inset:0;z-index:-1;background:
- radial-gradient(40% 35% at 35% 30%,rgba(70,110,255,.22),transparent 70%),
- radial-gradient(35% 30% at 65% 35%,rgba(150,80,220,.18),transparent 70%),
- radial-gradient(30% 25% at 50% 60%,rgba(255,120,100,.10),transparent 70%)}
-header{max-width:1180px;margin:0 auto;padding:48px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:18px 24px;flex-wrap:wrap;margin-bottom:44px}
-main{max-width:1180px;margin:0 auto;padding:0 22px 80px}
-.brand{font-weight:800;letter-spacing:.08em;font-size:30px;line-height:1.1;color:#fff}
+:root{--bg:#08080b;--fg:#f2f2f5;--mut:rgba(242,242,245,.72);--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.11);
+ --btn:#fff;--btnfg:#000;--chip:rgba(255,255,255,.08);--link:#9fc0ff;--g1:rgba(70,110,255,.22);--g2:rgba(150,80,220,.18);--g3:rgba(255,120,100,.10);
+ --shadow:0 24px 60px rgba(0,0,0,.55);--field:rgba(10,10,14,.45)}
+@media (prefers-color-scheme: light){:root{--bg:#f6f6f9;--fg:#0b0b10;--mut:rgba(11,11,16,.68);--card:rgba(255,255,255,.75);--line:rgba(11,11,16,.10);
+ --btn:#0b0b10;--btnfg:#fff;--chip:rgba(11,11,16,.06);--link:#2f5bd8;--g1:rgba(70,110,255,.16);--g2:rgba(150,80,220,.12);--g3:rgba(255,120,100,.10);
+ --shadow:0 20px 50px rgba(20,20,40,.18);--field:#fff}}
+html{scrollbar-gutter:stable;overflow-y:scroll;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(40% 35% at 30% 22%,var(--g1),transparent 70%),radial-gradient(35% 30% at 70% 25%,var(--g2),transparent 70%),
+ radial-gradient(30% 25% at 50% 60%,var(--g3),transparent 70%)}
+header{max-width:1120px;margin:0 auto 40px;padding:36px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+main{max-width:1120px;margin:0 auto;padding:0 22px 80px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:26px;line-height:1.1;color:var(--fg);text-decoration:none}
 .brand span{font-weight:400;opacity:.7;font-size:.55em;letter-spacing:.22em;margin-left:.3em;vertical-align:.18em}
-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-nav a{color:#fff;text-decoration:none;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
-nav a.on{background:#fff;color:#000}
-h1{font-size:40px;line-height:1.15;margin:0 0 6px}
-.updated{opacity:.6;margin:0 0 32px}
-section{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:20px 24px;margin:0 0 14px}
-h2{font-size:19px;margin:0 0 8px}
-p{margin:0 0 10px;color:rgba(242,242,245,.85)}
-ul{margin:0 0 10px;padding-left:20px;color:rgba(242,242,245,.85)}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:var(--fg);text-decoration:none;font-size:15px;font-weight:600;padding:7px 16px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+nav a.on{background:var(--btn);color:var(--btnfg);border-color:transparent}
+h1{font-size:clamp(32px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 8px}
+h2{font-size:20px;font-weight:700;margin:0 0 8px}
+h3{font-weight:700}
+.updated{color:var(--mut);margin:0 0 30px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin:0 0 14px}
+p{margin:0 0 10px;color:var(--mut)}
+p b,li b{color:var(--fg)}
+ul{margin:0 0 10px;padding-left:20px;color:var(--mut)}
 li{margin:0 0 6px}
-a{color:#9fc0ff}
-footer{opacity:.5;font-size:14px;margin-top:36px}
-main.wide{max-width:1180px}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
-.slides{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
-.slides img.on{opacity:1}
-.slidebar{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
-.slidebox .dots{display:flex;gap:8px}
-.slidebox .dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.4);cursor:pointer}
-.slidebox .dots button.on{background:#fff;width:24px;border-radius:5px}
-.slidebox .cap{font-size:14px;font-weight:600;opacity:.85}
-.hero ul{margin:0;padding-left:20px}
-.hhead{grid-column:1/-1}.hhead h1{font-size:34px}.hhead .updated{margin:0}
-.gh{font-size:24px;margin:40px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+a{color:var(--link)}
+footer{color:var(--mut);font-size:14px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+footer p{font-size:14px}
 figure{margin:0}
-figure img{width:100%;height:auto;border-radius:12px;display:block;border:1px solid rgba(255,255,255,.10)}
-figcaption{font-size:14px;opacity:.7;margin-top:8px}
-.credit{font-size:13px;opacity:.5;margin:28px 0}
+figure img{width:100%;height:auto;border-radius:14px;display:block;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.credit{font-size:13px;color:var(--mut);opacity:.8;margin:28px 0}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
 #lb.on{display:flex}#lb img{max-width:94vw;max-height:90vh;border-radius:10px}
 .gshot{margin:18px 0 6px;max-width:900px}
-ol{padding-left:22px}
-.cost{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-.cost span{opacity:.7;font-size:14px}
+ol{padding-left:22px;color:var(--mut)}ol li{margin:6px 0}
+.cost{padding:14px 16px;border-radius:14px;background:var(--chip);border:1px solid var(--line);color:var(--fg)}
+.cost span{color:var(--mut);font-size:14px}
 .fb{display:flex;flex-direction:column;gap:16px}
 .fb label{display:flex;flex-direction:column;gap:8px;font-weight:600}
-.fb select,.fb textarea{font:inherit;font-weight:400;color:#fff;background:rgba(10,10,14,.45);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px}
+.fb select,.fb textarea{font:inherit;font-weight:400;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .fb textarea{resize:vertical;min-height:140px}
 .fb select option{color:#000}
 .fb button{align-self:flex-start;border:0;cursor:pointer;font:inherit;font-weight:700}
-.small{font-size:13px;opacity:.6;margin:0}
-.dlbtn{display:inline-block;padding:12px 26px;border-radius:999px;background:#fff;color:#000;font-weight:700;text-decoration:none}
-.dlbtn.soon{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);font-weight:600;opacity:.75}
-.dlbtn.alt{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}ol li{margin:6px 0}
+.small{font-size:13px;color:var(--mut);margin:0}
+.dlbtn{display:inline-flex;align-items:center;justify-content:center;padding:13px 28px;border-radius:999px;background:var(--btn);color:var(--btnfg);font-weight:700;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s ease}
+.dlbtn:hover{transform:translateY(-2px)}
+.dlbtn.soon{background:var(--chip);color:var(--fg);border:1px solid var(--line);font-weight:600;opacity:.75;box-shadow:none}
+.dlbtn.alt{background:var(--chip);color:var(--fg);border:1px solid var(--line);box-shadow:none}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 table.keys{width:100%;border-collapse:collapse;font-size:15px}
-table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.10)}
-table.keys th{opacity:.6;font-weight:600}
+table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.keys th{color:var(--mut);font-weight:600}
 table.keys td:not(:first-child){font-weight:600}
-table.keys td:first-child{width:34%}
+table.keys td:first-child{width:34%;color:var(--mut)}
 body[data-p] table.keys td:not(:first-child){white-space:nowrap}
-code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
+code{background:var(--chip);padding:1px 6px;border-radius:6px}
 .picker{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
-.picker button{font:inherit;font-weight:600;color:#fff;cursor:pointer;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
-.picker button.on{background:#fff;color:#000}
+.picker button{font:inherit;font-weight:600;color:var(--fg);cursor:pointer;padding:10px 18px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+.picker button.on{background:var(--btn);color:var(--btnfg);border-color:transparent}
 .picker button.all{font-weight:400;opacity:.75}
-.pt{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;background:rgba(159,192,255,.16);color:#bcd3ff;margin-right:4px;vertical-align:1px}
+.pt{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--fg);margin-right:4px;vertical-align:1px}
 div[data-p]>.pt{margin-bottom:8px}
 body[data-p] .pt{display:none}
 body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]){display:none}
 .na{opacity:.4}
-.rfig{margin:22px 0 4px}.rfig svg{width:100%;max-width:620px;height:auto;display:block;font-family:inherit}
-@media(max-width:760px){nav{justify-content:flex-start}.hero{grid-template-columns:1fr}}
+.rfig{margin:22px 0 4px;color:var(--fg)}.rfig svg{width:100%;max-width:620px;height:auto;display:block;font-family:inherit}
+/* home page */
+.home section{background:none;border:0;padding:0;margin:0 0 64px}
+.home h2{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em;margin:0 0 18px}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;padding:8px 0 10px}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;margin:0 0 16px}
+.lead{font-size:19px;color:var(--mut);margin:0 0 6px}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.ticks li{font-size:14px;font-weight:600;color:var(--fg);padding:6px 13px;border-radius:999px;background:var(--chip);border:1px solid var(--line);margin:0}
+.slides{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:var(--shadow)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;border:0;border-radius:0}
+.slides img.on{opacity:1}
+.slidebar{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.slidebox .dots{display:flex;gap:8px}
+.slidebox .dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
+.slidebox .dots button.on{background:var(--fg);width:24px;border-radius:5px}
+.slidebox .cap{font-size:14px;font-weight:600;color:var(--mut)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:16px;color:var(--mut);margin:34px 0 56px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;font-size:15.5px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.plan .tv{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.plan h3{margin:2px 0 0;font-size:20px}.pp{font-size:36px;font-weight:800;margin:6px 0 10px;line-height:1.2}.pp small{font-size:15px;font-weight:500;color:var(--mut)}
+.plan ul{margin:0;padding-left:20px;font-size:15.5px}
+.plan.sel{border:2px solid var(--fg)}
+.best{position:absolute;top:20px;right:20px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--btn);color:var(--btnfg)}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;font-size:15.5px;margin:0}
+ol.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--btn);color:var(--btnfg);font-weight:800;margin-bottom:12px}
+ol.steps b{color:var(--fg)}
+.gh{font-size:20px!important;margin:30px 0 14px!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin:0 0 10px}
+summary{cursor:pointer;font-weight:700;font-size:17px}details p{margin:10px 0 2px}
+.home .final{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px 24px}
+.final .cta{justify-content:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.cards,.plans{grid-template-columns:1fr 1fr}ol.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){nav{justify-content:flex-start}.cards,.plans,ol.steps{grid-template-columns:1fr}section{padding:18px 18px}}
 </style></head>
-<body><div class="glow"></div><header><div class="brand">BE IPTV <span>PLAYER</span></div>
+<body><div class="glow"></div><header><a class="brand" href="./" aria-label="BE IPTV Player home">BE IPTV<span>PLAYER</span></a>
 <nav><a href="./" class="">Home</a><a href="download.html" class="on">Download</a><a href="guide.html" class="">Setup guide</a><a href="feedback.html" class="">Feedback</a><a href="privacy.html" class="">Privacy</a><a href="terms.html" class="">Terms</a></nav></header><main class="">
 <h1>Download</h1><p class='updated'>BE IPTV Player for Fire TV and LG TVs.</p>
 
@@ -109,5 +142,5 @@ You need your own subscription from a TV provider. See the <a href="guide.html">
 
 <section><h2>Next</h2><p>Once it's installed, follow the <a href="guide.html">Setup guide</a> to sign in and start watching.</p></section>
 
-<footer>© 2026 Mustafa Gashi, operating as BE IPTV Player · <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a></footer>
+<footer>© 2026 Mustafa Gashi, operating as BE IPTV Player · <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
 </main></body></html>
