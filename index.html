@@ -35,6 +35,7 @@ main.wide{max-width:1180px}
 .slidebox .dots button.on{background:#fff;width:24px;border-radius:5px}
 .slidebox .cap{font-size:14px;font-weight:600;opacity:.85}
 .hero ul{margin:0;padding-left:20px}
+.hhead{grid-column:1/-1}.hhead h1{font-size:34px}.hhead .updated{margin:0}
 .gh{font-size:24px;margin:40px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
 figure{margin:0}
@@ -79,7 +80,7 @@ body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-
 </style></head>
 <body><div class="glow"></div><header><div class="brand">BE IPTV <span>PLAYER</span></div>
 <nav><a href="./" class="on">Home</a><a href="download.html" class="">Download</a><a href="guide.html" class="">Setup guide</a><a href="feedback.html" class="">Feedback</a><a href="privacy.html" class="">Privacy</a><a href="terms.html" class="">Terms</a></nav></header><main class="wide">
-<h1>A media player for your own TV subscription</h1><p class='updated'>On Fire TV and LG TVs.</p><section class='hero'><div class='slidebox' id='slides'><div class='slides'><img src='screens/04-live-tv-small.jpg' alt='Live TV guide in BE IPTV Player' class='on'><img src='screens/05-live-tv-player-small.jpg' alt='Live TV player in BE IPTV Player' class=''><img src='screens/07-movies-small.jpg' alt='Movies in BE IPTV Player' class=''><img src='screens/09-series-small.jpg' alt='Series in BE IPTV Player' class=''></div><div class='slidebar'><div class='cap'>Live TV guide</div><div class='dots'><button aria-label='Live TV guide' class='on'></button><button aria-label='Live TV player' class=''></button><button aria-label='Movies' class=''></button><button aria-label='Series' class=''></button></div></div></div><script>(function(){var box=document.getElementById('slides'),im=box.querySelectorAll('img'),
+<section class='hero'><div class='hhead'><h1>A media player for your own TV subscription</h1><p class='updated'>On Fire TV and LG TVs.</p></div><div class='slidebox' id='slides'><div class='slides'><img src='screens/04-live-tv-small.jpg' alt='Live TV guide in BE IPTV Player' class='on'><img src='screens/05-live-tv-player-small.jpg' alt='Live TV player in BE IPTV Player' class=''><img src='screens/07-movies-small.jpg' alt='Movies in BE IPTV Player' class=''><img src='screens/09-series-small.jpg' alt='Series in BE IPTV Player' class=''></div><div class='slidebar'><div class='cap'>Live TV guide</div><div class='dots'><button aria-label='Live TV guide' class='on'></button><button aria-label='Live TV player' class=''></button><button aria-label='Movies' class=''></button><button aria-label='Series' class=''></button></div></div></div><script>(function(){var box=document.getElementById('slides'),im=box.querySelectorAll('img'),
 dots=box.querySelectorAll('.dots button'),cap=box.querySelector('.cap'),at=0,timer;
 function show(i){im[at].classList.remove('on');dots[at].classList.remove('on');at=(i+im.length)%im.length;
 im[at].classList.add('on');dots[at].classList.add('on');cap.textContent=dots[at].getAttribute('aria-label');}
