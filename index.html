@@ -8,11 +8,11 @@ body{margin:0;background:#08080b;color:#f2f2f5;font:17px/1.6 Inter,-apple-system
  radial-gradient(40% 35% at 35% 30%,rgba(70,110,255,.22),transparent 70%),
  radial-gradient(35% 30% at 65% 35%,rgba(150,80,220,.18),transparent 70%),
  radial-gradient(30% 25% at 50% 60%,rgba(255,120,100,.10),transparent 70%)}
-header{max-width:1180px;margin:0 auto;padding:56px 22px 0}
+header{max-width:1180px;margin:0 auto;padding:48px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:18px 24px;flex-wrap:wrap;margin-bottom:44px}
 main{max-width:760px;margin:0 auto;padding:0 22px 80px}
 .brand{font-weight:800;letter-spacing:.08em;font-size:30px;line-height:1.1;color:#fff}
 .brand span{font-weight:400;opacity:.7;font-size:.55em;letter-spacing:.22em;margin-left:.3em;vertical-align:.18em}
-nav{margin:14px 0 40px;display:flex;gap:10px;flex-wrap:wrap}
+nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 nav a{color:#fff;text-decoration:none;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
 nav a.on{background:#fff;color:#000}
 h1{font-size:40px;line-height:1.15;margin:0 0 6px}
@@ -75,7 +75,7 @@ body[data-p] .pt{display:none}
 body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]){display:none}
 .na{opacity:.4}
 .rfig{margin:22px 0 4px}.rfig svg{width:100%;max-width:620px;height:auto;display:block;font-family:inherit}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
+@media(max-width:760px){nav{justify-content:flex-start}.hero{grid-template-columns:1fr}}
 </style></head>
 <body><div class="glow"></div><header><div class="brand">BE IPTV <span>PLAYER</span></div>
 <nav><a href="./" class="on">Home</a><a href="download.html" class="">Download</a><a href="guide.html" class="">Setup guide</a><a href="feedback.html" class="">Feedback</a><a href="privacy.html" class="">Privacy</a><a href="terms.html" class="">Terms</a></nav></header><main class="wide">
