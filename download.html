@@ -61,6 +61,15 @@ table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px 
 table.keys th{opacity:.6;font-weight:600}
 table.keys td:not(:first-child){white-space:nowrap;font-weight:600}
 code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
+.picker{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.picker button{font:inherit;font-weight:600;color:#fff;cursor:pointer;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.picker button.on{background:#fff;color:#000}
+.picker button.all{font-weight:400;opacity:.75}
+.pt{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;background:rgba(159,192,255,.16);color:#bcd3ff;margin-right:4px;vertical-align:1px}
+div[data-p]>.pt{margin-bottom:8px}
+body[data-p] .pt{display:none}
+body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]){display:none}
+.na{opacity:.4}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 </style></head>
 <body><div class="glow"></div><main class="">
@@ -92,8 +101,8 @@ You need your own subscription from a TV provider. See the <a href="guide.html">
 <li>Choose <b>Install</b>. When it's finished, choose <b>Launch</b>. It also appears in your apps list on the home screen.</li>
 </ol></section>
 
-<section id="apk"><h2>Fire TV: direct download (APK)</h2>
-<p>For installing without the Amazon Appstore.</p>
+<section id="apk"><h2>Fire TV with Fire OS: direct download (APK)</h2>
+<p>For installing without the Amazon Appstore. This only works on Fire TV devices with <b>Fire OS</b>: devices with <b>Vega OS</b> can't install APK files, so use the <a href="#amazon">Amazon Appstore</a> instead. (Not sure which you have? See the <a href="guide.html">Setup guide</a>.)</p>
 <p class="cost"><b>Cost:</b> free to download, with a <b>7-day free trial</b>. To keep using it after that, buy a licence key in the app: <b>£5.99, paid once</b>, for one TV. No subscription, no adverts. A licence key can't be transferred to another TV or another person.<br><span>Channels aren&#x27;t included: you need your own subscription from a TV provider.</span></p>
 <p><span class="dlbtn soon">Coming soon</span></p>
 <p><b>Step 1: get the Downloader app.</b> On your Fire TV go to <b>Find → Search</b>, type <b>Downloader</b>, and install the free app with the orange icon.</p>

@@ -61,12 +61,25 @@ table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px 
 table.keys th{opacity:.6;font-weight:600}
 table.keys td:not(:first-child){white-space:nowrap;font-weight:600}
 code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
+.picker{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.picker button{font:inherit;font-weight:600;color:#fff;cursor:pointer;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.picker button.on{background:#fff;color:#000}
+.picker button.all{font-weight:400;opacity:.75}
+.pt{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;background:rgba(159,192,255,.16);color:#bcd3ff;margin-right:4px;vertical-align:1px}
+div[data-p]>.pt{margin-bottom:8px}
+body[data-p] .pt{display:none}
+body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]){display:none}
+.na{opacity:.4}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 </style></head>
 <body><div class="glow"></div><main class="">
 <div class="brand">BE IPTV <span>PLAYER</span></div>
 <nav><a href="./" class="">Home</a><a href="download.html" class="">Download</a><a href="guide.html" class="on">Setup guide</a><a href="feedback.html" class="">Feedback</a><a href="privacy.html" class="">Privacy</a><a href="terms.html" class="">Terms</a></nav>
 <h1>Setup guide</h1><p class='updated'>From first start to watching, in a few minutes.</p>
+
+<section class="pick"><h2>Which TV are you setting up?</h2>
+<div class="picker"><button type="button" data-pick="lg">LG TV</button><button type="button" data-pick="fire">Fire TV · Fire OS</button><button type="button" data-pick="vega">Fire TV · Vega OS</button><button type="button" data-pick="" class="all">Show all</button></div>
+<p class="small">Not sure which Fire TV you have? Most run <b>Fire OS</b>. Some newer ones, such as the Fire TV Stick 4K Select, run <b>Vega OS</b>: the device's box and its Amazon product page say which.</p></section>
 
 <section><h2>Before you start</h2>
 <p>BE IPTV Player is a player only: it comes with no channels. You need a subscription from a TV provider, who gives you one of these:</p>
@@ -79,22 +92,28 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
 
 <section><h2>1. Install the app</h2>
 <ul>
-<li><b>Fire TV:</b> Amazon Appstore (coming soon).</li>
-<li><b>LG TVs (webOS):</b> LG Content Store (coming soon).</li>
+<li data-p="fire"><span class="pt">Fire TV · Fire OS</span> Amazon Appstore (coming soon), or the <a href='download.html#apk'>direct download</a>.</li>
+<li data-p="vega"><span class="pt">Fire TV · Vega OS</span> Amazon Appstore (coming soon).</li>
+<li data-p="lg"><span class="pt">LG TV</span> LG Content Store (coming soon).</li>
 </ul></section>
 
 <section><h2>2. First start</h2>
 <p>The app explains that it is a player only and that you need your own subscription. Press <b>I understand</b> to continue.</p>
-<figure class="gshot"><a href="screens/02-welcome.jpg" class="shot"><img src="screens/02-welcome-small.jpg" alt="The welcome screen" loading="lazy" width="960" height="540"></a><figcaption>The welcome screen</figcaption></figure></section>
+<div data-p="fire lg"><span class="pt">Fire TV · Fire OS / LG TV</span> <figure class="gshot"><a href="screens/02-welcome.jpg" class="shot"><img src="screens/02-welcome-small.jpg" alt="The welcome screen" loading="lazy" width="960" height="540"></a><figcaption>The welcome screen</figcaption></figure></div>
+<div data-p="vega"><span class="pt">Fire TV · Vega OS</span> <figure class="gshot"><a href="screens/vega-02-welcome.jpg" class="shot"><img src="screens/vega-02-welcome-small.jpg" alt="The welcome screen" loading="lazy" width="960" height="540"></a><figcaption>The welcome screen</figcaption></figure></div></section>
 
 <section><h2>3. Sign in</h2>
 <p>Choose <b>Xtream Codes</b>, <b>M3U playlist</b> or <b>MAG portal</b> at the top, then fill in the details from your provider and choose <b>Sign in</b>.</p>
 <p>Typing with the remote is slow, so you can also <a href="#phone">sign in from your phone</a> (see below).</p>
-<figure class="gshot"><a href="screens/03-sign-in.jpg" class="shot"><img src="screens/03-sign-in-small.jpg" alt="Sign in on the TV, or with your phone" loading="lazy" width="960" height="540"></a><figcaption>Sign in on the TV, or with your phone</figcaption></figure>
-<p>The first time, loading your channels, films and series can take a little while. After that, the app opens quickly.</p></section>
+<div data-p="fire lg"><span class="pt">Fire TV · Fire OS / LG TV</span> <figure class="gshot"><a href="screens/03-sign-in.jpg" class="shot"><img src="screens/03-sign-in-small.jpg" alt="Sign in on the TV, or with your phone" loading="lazy" width="960" height="540"></a><figcaption>Sign in on the TV, or with your phone</figcaption></figure></div>
+<div data-p="vega"><span class="pt">Fire TV · Vega OS</span> <figure class="gshot"><a href="screens/vega-03-sign-in.jpg" class="shot"><img src="screens/vega-03-sign-in-small.jpg" alt="Sign in on the TV, or with your phone" loading="lazy" width="960" height="540"></a><figcaption>Sign in on the TV, or with your phone</figcaption></figure></div>
+<div data-p="fire lg"><span class="pt">Fire TV · Fire OS / LG TV</span> <p>The first time, loading your channels, films and series can take a little while. After that, the app opens quickly.</p></div>
+<div data-p="vega"><span class="pt">Fire TV · Vega OS</span> <p>Each time the app starts, it loads your channels, films and series from your provider, which can take a moment with a big list.</p></div>
+</section>
 
 <section id="phone"><h2>Sign in from your phone (QR code)</h2>
 <p>The easiest way to enter long addresses and passwords: type or paste them on your phone instead.</p>
+<div data-p="fire lg"><span class="pt">LG TV / Fire TV · Fire OS</span>
 <figure class="gshot"><a href="screens/phone-setup.jpg" class="shot"><img src="screens/phone-setup-small.jpg" alt="The TV's QR code, and the page on the phone" loading="lazy" width="855" height="471"></a>
 <figcaption>Left: the TV's sign-in screen. Right: the page that opens on your phone, and what it shows once sent.</figcaption></figure>
 <ol>
@@ -107,42 +126,69 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
 </ol>
 <p><b>Good to know:</b> the phone page only works while the TV's sign-in screen is open. The code changes after every send, and after 5 wrong tries, so only someone who can see your TV can use it. Your details go straight from your phone to your TV over your home Wi-Fi, never to us.</p>
 <p><b>Page won't open?</b> Check both are on the same Wi-Fi (not mobile data or a guest network), and that the TV is still on the sign-in screen.</p>
+</div>
+<div data-p="vega"><span class="pt">Fire TV · Vega OS</span>
+<ol>
+<li>On the TV's sign-in screen, look at <b>Or use your phone</b> on the right. It shows a QR code.</li>
+<li>Open your phone's <b>camera</b>, point it at the QR code and tap the link that appears. Your phone can be on any internet connection: Wi-Fi or mobile data.</li>
+<li>On your phone, choose <b>Xtream Codes</b>, <b>M3U playlist</b> or <b>MAG portal</b>, then type or paste the details from your provider. For MAG, your TV's MAC address is filled in for you.</li>
+<li>Tap <b>Send to my TV</b>. Within a few seconds the TV signs in by itself. You can close the page on your phone.</li>
+</ol>
+<p><b>Good to know:</b> your phone encrypts your details with a key that is only in the QR code on your TV, so only your TV can unlock them. They pass through our relay in that locked form: we can't read them, and they're deleted as soon as your TV collects them (or after 10 minutes). The QR code changes every 10 minutes.</p>
+<p><b>Nothing happens on the TV?</b> Scan the QR code that's on the screen now (it may have changed), and check the TV is connected to the internet.</p>
+</div>
 </section>
 
 <section><h2>4. Live TV</h2>
 <ul>
 <li>Pick a category on the left, then a channel. Press <b>OK</b> to watch: it plays behind the guide.</li>
-<li>Press <b>OK</b> again for full screen. Use <b>▲ ▼</b> to change channel, <b>OK</b> for the channel list.</li>
-<li><b>Hold OK</b> on a channel to add it to <b>Favourites</b>, or to <b>Move</b> it into your own order.</li>
+<li>Press <b>OK</b> again for full screen. Use <b>▲ ▼</b> to change channel, and <b>OK</b> to go back to the channel list.</li>
+<li data-p="fire lg"><span class="pt">Fire TV · Fire OS / LG TV</span> <b>Hold OK</b> on a channel to add it to <b>Favourites</b>, or to <b>Move</b> it into your own order.</li>
+<li data-p="vega"><span class="pt">Fire TV · Vega OS</span> <b>Hold OK</b> on a channel to add it to <b>Favourites</b>. They appear in their own category at the top.</li>
 </ul>
-<figure class="gshot"><a href="screens/04-live-tv.jpg" class="shot"><img src="screens/04-live-tv-small.jpg" alt="Channels by category, with what&#x27;s on now and next" loading="lazy" width="960" height="540"></a><figcaption>Channels by category, with what&#x27;s on now and next</figcaption></figure></section>
+<div data-p="fire lg"><span class="pt">Fire TV · Fire OS / LG TV</span> <figure class="gshot"><a href="screens/04-live-tv.jpg" class="shot"><img src="screens/04-live-tv-small.jpg" alt="Channels by category, with what&#x27;s on now and next" loading="lazy" width="960" height="540"></a><figcaption>Channels by category, with what&#x27;s on now and next</figcaption></figure></div>
+<div data-p="vega"><span class="pt">Fire TV · Vega OS</span> <figure class="gshot"><a href="screens/vega-04-live-tv.jpg" class="shot"><img src="screens/vega-04-live-tv-small.jpg" alt="Channels by category, with what&#x27;s on now and next" loading="lazy" width="960" height="540"></a><figcaption>Channels by category, with what&#x27;s on now and next</figcaption></figure></div></section>
 
 <section><h2>5. Films and series</h2>
 <ul>
 <li><b>Continue watching</b> at the top takes you back to where you stopped.</li>
-<li>In a series, pick a season and episode. Near the end of an episode, <b>Next Episode</b> appears with a countdown.</li>
-<li>While watching, the menu button (Fire TV ☰, LG red button) changes <b>subtitles</b>, <b>audio language</b> and <b>picture shape</b>.</li>
+<li data-p="fire lg"><span class="pt">Fire TV · Fire OS / LG TV</span> In a series, pick a season and episode. Near the end of an episode, <b>Next Episode</b> appears with a countdown.</li>
+<li data-p="vega"><span class="pt">Fire TV · Vega OS</span> In a series, pick a season and episode. When an episode ends, the next one starts by itself.</li>
+<li data-p="fire"><span class="pt">Fire TV · Fire OS</span> While watching, the ☰ menu button changes <b>subtitles</b>, <b>audio language</b> and <b>picture shape</b>.</li>
+<li data-p="lg"><span class="pt">LG TV</span> While watching, the red button changes <b>subtitles</b>, <b>audio language</b> and <b>picture shape</b>.</li>
+<li data-p="vega"><span class="pt">Fire TV · Vega OS</span> While watching, ☰ or ▼ changes <b>subtitles</b> and <b>audio language</b>.</li>
 <li><b>Hold OK</b> on a poster to add it to favourites or remove it from Continue watching.</li>
 </ul>
-<figure class="gshot"><a href="screens/12-series-next-episode.jpg" class="shot"><img src="screens/12-series-next-episode-small.jpg" alt="Next Episode, at the end of each episode" loading="lazy" width="960" height="540"></a><figcaption>Next Episode, at the end of each episode</figcaption></figure></section>
+<div data-p="fire lg"><span class="pt">Fire TV · Fire OS / LG TV</span> <figure class="gshot"><a href="screens/12-series-next-episode.jpg" class="shot"><img src="screens/12-series-next-episode-small.jpg" alt="Next Episode, at the end of each episode" loading="lazy" width="960" height="540"></a><figcaption>Next Episode, at the end of each episode</figcaption></figure></div></section>
 
 <section><h2>6. Search and options</h2>
-<p><b>Search</b> finds films and series together. <b>Options</b> (Fire TV: the ☰ button; LG: ··· at the top or the red button) lets you update your lists, read the terms and privacy policy, or sign out to change your login.</p></section>
+<div data-p="fire lg"><span class="pt">Fire TV · Fire OS / LG TV</span> <p><b>Search</b> (at the top) finds films and series together. <b>Options</b> (Fire TV: the ☰ button; LG: ··· at the top or the red button) lets you update your lists, read the terms and privacy policy, or sign out to change your login.</p></div>
+<div data-p="vega"><span class="pt">Fire TV · Vega OS</span> <p><b>Search</b> (🔍 at the top) finds channels, films and series together. <b>Options</b> (··· at the top) lets you update your lists, read the terms and privacy policy, clear Continue watching or favourites, or sign out to change your login.</p></div>
+</section>
 
 <section><h2>Remote control</h2>
-<table class="keys"><tr><th></th><th>Fire TV</th><th>LG</th></tr><tr><td>Watch a channel, open a category</td><td>OK</td><td>OK</td></tr><tr><td>Change channel while watching</td><td>▲ ▼</td><td>▲ ▼</td></tr><tr><td>Channel list while watching</td><td>OK</td><td>OK</td></tr><tr><td>Favourite, or move a channel</td><td>Hold OK</td><td>Hold OK</td></tr><tr><td>Subtitles, audio, picture shape</td><td>☰ (menu button)</td><td>Red button</td></tr><tr><td>App options (update lists, sign out…)</td><td>☰ in the guide</td><td>··· at the top, or the red button</td></tr><tr><td>Pause / play a film</td><td>OK or ⏯</td><td>OK</td></tr><tr><td>Back / forward 10 seconds (hold to go faster)</td><td>◀ ▶</td><td>◀ ▶</td></tr><tr><td>Go back, stop</td><td>Back</td><td>Back</td></tr></table></section>
+<table class="keys"><tr><th></th><th data-p="fire">Fire TV · Fire OS</th><th data-p="vega">Fire TV · Vega OS</th><th data-p="lg">LG</th></tr><tr><td>Watch a channel, open a category</td><td data-p="fire">OK</td><td data-p="vega">OK</td><td data-p="lg">OK</td></tr><tr><td>Full screen</td><td data-p="fire">OK again</td><td data-p="vega">OK again</td><td data-p="lg">OK again</td></tr><tr><td>Change channel while watching</td><td data-p="fire">▲ ▼</td><td data-p="vega">▲ ▼</td><td data-p="lg">▲ ▼</td></tr><tr><td>Back to the channel list while watching</td><td data-p="fire">OK</td><td data-p="vega">OK or Back</td><td data-p="lg">OK</td></tr><tr><td>Favourite a channel</td><td data-p="fire">Hold OK</td><td data-p="vega">Hold OK</td><td data-p="lg">Hold OK</td></tr><tr><td>Move a channel into your own order</td><td data-p="fire">Hold OK</td><td data-p="vega"><span class=na>–</span></td><td data-p="lg">Hold OK</td></tr><tr><td>Subtitles and audio while watching</td><td data-p="fire">☰ (menu button)</td><td data-p="vega">☰ or ▼</td><td data-p="lg">Red button</td></tr><tr><td>Picture shape while watching</td><td data-p="fire">☰ (menu button)</td><td data-p="vega"><span class=na>–</span></td><td data-p="lg">Red button</td></tr><tr><td>Search</td><td data-p="fire">Search, at the top</td><td data-p="vega">🔍 at the top</td><td data-p="lg">Search, at the top</td></tr><tr><td>App options (update lists, sign out…)</td><td data-p="fire">☰ in the guide</td><td data-p="vega">··· at the top</td><td data-p="lg">··· at the top, or the red button</td></tr><tr><td>Pause / play a film</td><td data-p="fire">OK or ⏯</td><td data-p="vega">⏯, or OK</td><td data-p="lg">OK</td></tr><tr><td>Back / forward while watching a film</td><td data-p="fire">◀ ▶ 10 seconds (hold to go faster)</td><td data-p="vega">◀ back 10 s, ▶ forward 30 s</td><td data-p="lg">◀ ▶ 10 seconds (hold to go faster)</td></tr><tr><td>Go back, stop</td><td data-p="fire">Back</td><td data-p="vega">Back</td><td data-p="lg">Back</td></tr></table></section>
 
 <section><h2>Something not working?</h2>
 <ul>
 <li><b>"Provider's server is offline":</b> your provider's server isn't answering. Try again later, or contact your provider.</li>
-<li><b>The phone page won't open:</b> make sure your phone is on the same Wi-Fi as the TV, not mobile data or a guest network, and that the TV is on the sign-in screen.</li>
+<li data-p="fire lg"><span class="pt">Fire TV · Fire OS / LG TV</span> <b>The phone page won't open:</b> make sure your phone is on the same Wi-Fi as the TV, not mobile data or a guest network, and that the TV is on the sign-in screen.</li>
+<li data-p="vega"><span class="pt">Fire TV · Vega OS</span> <b>Phone sign-in doesn't reach the TV:</b> scan the QR code currently on the TV (it changes every 10 minutes), and check the TV is connected to the internet.</li>
 <li><b>Sign-in fails:</b> check each detail exactly as your provider sent it, including <code>http://</code> and the port number (for example <code>:8080</code>).</li>
 <li><b>A channel or film won't play:</b> try again in a minute. If it still fails, the problem is usually with the provider's stream: contact them.</li>
 <li><b>"No sound: this audio format isn't supported":</b> the stream uses an audio format this device can't play. If the film has another audio language, choose it from the menu.</li>
 <li><b>Channels or films are missing:</b> open <b>Options</b> and update your lists.</li>
 </ul>
 <p>Still stuck? Use the <a href="feedback.html">feedback page</a> or email <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a>. We can help with the app, but not with your provider's service or account.</p></section>
-<div id="lb"><img alt=""></div><script>
+<script>
+(function(){var bs=[].slice.call(document.querySelectorAll('[data-pick]'));
+function set(p){if(p)document.body.setAttribute('data-p',p);else document.body.removeAttribute('data-p');
+bs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-pick')===(p||''));});
+try{localStorage.setItem('guide-p',p||'');}catch(e){}}
+bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-pick'));});});
+var q=(location.search.match(/[?&]tv=(lg|fire|vega)/)||[])[1],saved='';try{saved=localStorage.getItem('guide-p')||'';}catch(e){}
+set(q||saved);})();
+</script><div id="lb"><img alt=""></div><script>
 (function(){var lb=document.getElementById('lb'),im=lb.firstChild,shots=[].slice.call(document.querySelectorAll('a.shot')),at=-1;
 function show(i){at=(i+shots.length)%shots.length;im.src=shots[at].href;lb.classList.add('on');}
 shots.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();show(i);});});

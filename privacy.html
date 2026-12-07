@@ -61,6 +61,15 @@ table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px 
 table.keys th{opacity:.6;font-weight:600}
 table.keys td:not(:first-child){white-space:nowrap;font-weight:600}
 code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
+.picker{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.picker button{font:inherit;font-weight:600;color:#fff;cursor:pointer;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.picker button.on{background:#fff;color:#000}
+.picker button.all{font-weight:400;opacity:.75}
+.pt{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;background:rgba(159,192,255,.16);color:#bcd3ff;margin-right:4px;vertical-align:1px}
+div[data-p]>.pt{margin-bottom:8px}
+body[data-p] .pt{display:none}
+body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]){display:none}
+.na{opacity:.4}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 </style></head>
 <body><div class="glow"></div><main class="">
