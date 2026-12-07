@@ -38,6 +38,13 @@ figcaption{font-size:14px;opacity:.7;margin-top:8px}
 ol{padding-left:22px}
 .cost{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
 .cost span{opacity:.7;font-size:14px}
+.fb{display:flex;flex-direction:column;gap:16px}
+.fb label{display:flex;flex-direction:column;gap:8px;font-weight:600}
+.fb select,.fb textarea{font:inherit;font-weight:400;color:#fff;background:rgba(10,10,14,.45);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px}
+.fb textarea{resize:vertical;min-height:140px}
+.fb select option{color:#000}
+.fb button{align-self:flex-start;border:0;cursor:pointer;font:inherit;font-weight:700}
+.small{font-size:13px;opacity:.6;margin:0}
 .dlbtn{display:inline-block;padding:12px 26px;border-radius:999px;background:#fff;color:#000;font-weight:700;text-decoration:none}
 .dlbtn.soon{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);font-weight:600;opacity:.75}
 .dlbtn.alt{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25)}
@@ -51,7 +58,7 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
 </style></head>
 <body><div class="glow"></div><main class="">
 <div class="brand">BE IPTV <span>PLAYER</span></div>
-<nav><a href="./" class="">Home</a><a href="download.html" class="">Download</a><a href="guide.html" class="on">Setup guide</a><a href="privacy.html" class="">Privacy Policy</a><a href="terms.html" class="">Terms of Use</a></nav>
+<nav><a href="./" class="">Home</a><a href="download.html" class="">Download</a><a href="guide.html" class="on">Setup guide</a><a href="feedback.html" class="">Feedback</a><a href="privacy.html" class="">Privacy</a><a href="terms.html" class="">Terms</a></nav>
 <h1>Setup guide</h1><p class='updated'>From first start to watching, in a few minutes.</p>
 
 <section><h2>Before you start</h2>
@@ -127,7 +134,7 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
 <li><b>"No sound: this audio format isn't supported":</b> the stream uses an audio format this device can't play. If the film has another audio language, choose it from the menu.</li>
 <li><b>Channels or films are missing:</b> open <b>Options</b> and update your lists.</li>
 </ul>
-<p>Still stuck? Email <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a>. We can help with the app, but not with your provider's service or account.</p></section>
+<p>Still stuck? Use the <a href="feedback.html">feedback page</a> or email <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a>. We can help with the app, but not with your provider's service or account.</p></section>
 <div id="lb"><img alt=""></div><script>
 (function(){var lb=document.getElementById('lb'),im=lb.firstChild,shots=[].slice.call(document.querySelectorAll('a.shot')),at=-1;
 function show(i){at=(i+shots.length)%shots.length;im.src=shots[at].href;lb.classList.add('on');}

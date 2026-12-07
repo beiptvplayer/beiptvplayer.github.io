@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback · BE IPTV Player</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#08080b;color:#f2f2f5;font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.glow{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(40% 35% at 35% 30%,rgba(70,110,255,.22),transparent 70%),
+ radial-gradient(35% 30% at 65% 35%,rgba(150,80,220,.18),transparent 70%),
+ radial-gradient(30% 25% at 50% 60%,rgba(255,120,100,.10),transparent 70%)}
+main{max-width:760px;margin:0 auto;padding:56px 22px 80px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:15px;color:#fff}
+.brand span{font-weight:400;opacity:.7}
+nav{margin:14px 0 40px;display:flex;gap:10px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+nav a.on{background:#fff;color:#000}
+h1{font-size:40px;line-height:1.15;margin:0 0 6px}
+.updated{opacity:.6;margin:0 0 32px}
+section{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:20px 24px;margin:0 0 14px}
+h2{font-size:19px;margin:0 0 8px}
+p{margin:0 0 10px;color:rgba(242,242,245,.85)}
+ul{margin:0 0 10px;padding-left:20px;color:rgba(242,242,245,.85)}
+li{margin:0 0 6px}
+a{color:#9fc0ff}
+footer{opacity:.5;font-size:14px;margin-top:36px}
+main.wide{max-width:1180px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.hero img{width:100%;border-radius:12px;display:block}
+.hero ul{margin:0;padding-left:20px}
+.gh{font-size:24px;margin:40px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+figure{margin:0}
+figure img{width:100%;height:auto;border-radius:12px;display:block;border:1px solid rgba(255,255,255,.10)}
+figcaption{font-size:14px;opacity:.7;margin-top:8px}
+.credit{font-size:13px;opacity:.5;margin:28px 0}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:94vw;max-height:90vh;border-radius:10px}
+.gshot{margin:18px 0 6px}
+ol{padding-left:22px}
+.cost{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.cost span{opacity:.7;font-size:14px}
+.fb{display:flex;flex-direction:column;gap:16px}
+.fb label{display:flex;flex-direction:column;gap:8px;font-weight:600}
+.fb select,.fb textarea{font:inherit;font-weight:400;color:#fff;background:rgba(10,10,14,.45);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px}
+.fb textarea{resize:vertical;min-height:140px}
+.fb select option{color:#000}
+.fb button{align-self:flex-start;border:0;cursor:pointer;font:inherit;font-weight:700}
+.small{font-size:13px;opacity:.6;margin:0}
+.dlbtn{display:inline-block;padding:12px 26px;border-radius:999px;background:#fff;color:#000;font-weight:700;text-decoration:none}
+.dlbtn.soon{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);font-weight:600;opacity:.75}
+.dlbtn.alt{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}ol li{margin:6px 0}
+table.keys{width:100%;border-collapse:collapse;font-size:15px}
+table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.10)}
+table.keys th{opacity:.6;font-weight:600}
+table.keys td:not(:first-child){white-space:nowrap;font-weight:600}
+code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style></head>
+<body><div class="glow"></div><main class="">
+<div class="brand">BE IPTV <span>PLAYER</span></div>
+<nav><a href="./" class="">Home</a><a href="download.html" class="">Download</a><a href="guide.html" class="">Setup guide</a><a href="feedback.html" class="on">Feedback</a><a href="privacy.html" class="">Privacy</a><a href="terms.html" class="">Terms</a></nav>
+<h1>Suggestions &amp; feedback</h1><p class='updated'>Ideas, problems or questions about BE IPTV Player: we read everything.</p>
+
+<section><form id="fb" class="fb">
+<label>What is it about?
+<select name="kind"><option>Suggestion for the app</option><option>Something isn't working</option><option>Question</option><option>Other</option></select></label>
+<label>Which TV?
+<select name="device"><option>Fire TV</option><option>LG TV</option><option>Other / not sure</option></select></label>
+<label>Your message
+<textarea name="msg" rows="7" required placeholder="Tell us your idea, or what happened and what you expected."></textarea></label>
+<button type="submit" class="dlbtn">Send</button>
+<p class="small">Pressing Send opens your email app with your message ready to go, addressed to beiptvplayer@gmail.com. Nothing is sent until you send that email.</p>
+</form></section>
+
+<section><h2>Before you write</h2>
+<ul>
+<li><b>Please don't include</b> your provider's name, server address, username, password or MAC address. We never need them.</li>
+<li><b>We can help with the app,</b> but not with your provider's channels, account or service. We also can't recommend providers.</li>
+<li>For a problem, it helps to say what you pressed, what you saw, and roughly when it happened.</li>
+<li>Many common questions are answered in the <a href="guide.html">Setup guide</a>.</li>
+</ul>
+<p>No email app on this device? Write to us at <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a>.</p></section>
+
+<script>
+document.getElementById('fb').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, kind = f.kind.value, dev = f.device.value, msg = f.msg.value.trim();
+  if (!msg) return;
+  var subject = 'BE IPTV Player: ' + kind + ' (' + dev + ')';
+  var body = msg + '\n\n---\nAbout: ' + kind + '\nTV: ' + dev;
+  location.href = 'mailto:beiptvplayer@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+
+<footer>© 2026 Mustafa Gashi, operating as BE IPTV Player · <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a></footer>
+</main></body></html>
