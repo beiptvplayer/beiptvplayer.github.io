@@ -329,10 +329,10 @@ header{box-shadow:inset 0 -1px 0 var(--gedge)}
 (function(){var bs=[].slice.call(document.querySelectorAll('[data-pick]'));
 function set(p){if(p)document.body.setAttribute('data-p',p);else document.body.removeAttribute('data-p');
 bs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-pick')===(p||''));});
-try{localStorage.setItem('guide-p',p||'');}catch(e){}}
+try{localStorage.setItem('guide-tv',p||'all');}catch(e){}}
 bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-pick'));});});
-var q=(location.search.match(/[?&]tv=(lg|fire|vega)/)||[])[1],saved='';try{saved=localStorage.getItem('guide-p')||'';}catch(e){}
-set(q||saved);})();
+var q=(location.search.match(/[?&]tv=(lg|fire|vega|all)/)||[])[1],saved=null;try{saved=localStorage.getItem('guide-tv');}catch(e){}
+var p=q||saved||'lg';set(p==='all'?'':p);   /* LG unless the visitor chose another */})();
 </script><div id="lb"><img alt=""></div><script>
 (function(){var lb=document.getElementById('lb'),im=lb.firstChild,shots=[].slice.call(document.querySelectorAll('a.shot')),at=-1;
 function show(i){at=(i+shots.length)%shots.length;im.src=shots[at].href;lb.classList.add('on');}
