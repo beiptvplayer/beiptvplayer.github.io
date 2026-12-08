@@ -62,6 +62,9 @@ figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 li .gshot{margin-left:-20px}
 .isteps>li{margin-bottom:22px}
 .sm{font-size:14px;color:var(--mut,#666)}
+.fb input[type=email]{font:inherit;font-weight:400;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fstatus{margin:4px 0 0;font-size:15.5px;min-height:1em}.fstatus.ok{color:#2fa36b;font-weight:600}.fstatus.bad{color:#e2555a}
 .isteps li .gshot{margin-left:-22px}
 .steps>li{margin-bottom:22px}
 ol{padding-left:22px;color:var(--mut)}ol li{margin:6px 0}
@@ -166,11 +169,14 @@ header{box-shadow:inset 0 -1px 0 var(--gedge)}
 <label>What is it about?
 <select name="kind"><option>Suggestion for the app</option><option>Something isn't working</option><option>Question</option><option>Other</option></select></label>
 <label>Which TV?
-<select name="device"><option>Fire TV</option><option>LG TV</option><option>Other / not sure</option></select></label>
+<select name="device"><option>Fire TV</option><option>LG TV</option><option>Not about a TV</option></select></label>
 <label>Your message
 <textarea name="msg" rows="7" required placeholder="Tell us your idea, or what happened and what you expected."></textarea></label>
+<label><span>Your email <span class="sm" style="font-weight:400">(so we can reply)</span></span>
+<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button type="submit" class="dlbtn">Send</button>
-<p class="small">Pressing Send opens your email app with your message ready to go, addressed to beiptvplayer@gmail.com. Nothing is sent until you send that email.</p>
+<p class="fstatus" role="status" aria-live="polite"></p>
 </form></section>
 
 <section><h2>Before you write</h2>
@@ -180,17 +186,33 @@ header{box-shadow:inset 0 -1px 0 var(--gedge)}
 <li>For a problem, it helps to say what you pressed, what you saw, and roughly when it happened.</li>
 <li>Many common questions are answered in the <a href="guide.html">Setup guide</a>.</li>
 </ul>
-<p>No email app on this device? Write to us at <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a>.</p></section>
+<p>You can also email us at <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a>.</p></section>
 
 <script>
-document.getElementById('fb').addEventListener('submit', function (e) {
+(function () {
+var f = document.getElementById('fb'), st = f.querySelector('.fstatus'), btn = f.querySelector('button');
+f.addEventListener('submit', function (e) {
   e.preventDefault();
-  var f = e.target, kind = f.kind.value, dev = f.device.value, msg = f.msg.value.trim();
-  if (!msg) return;
-  var subject = 'BE IPTV Player: ' + kind + ' (' + dev + ')';
-  var body = msg + '\n\n---\nAbout: ' + kind + '\nTV: ' + dev;
-  location.href = 'mailto:beiptvplayer@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  var kind = f.kind.value, dev = f.device.value, msg = f.msg.value.trim(), from = f.email.value.trim();
+  if (!msg || f.botcheck.checked) return;
+  var subject = 'BE IPTV Player feedback: ' + kind + (dev === 'Not about a TV' ? '' : ' (' + dev + ')');
+  var body = msg + '\n\n---\nAbout: ' + kind + '\nTV: ' + dev + '\nReply to: ' + from;
+  if (!'') { location.href = 'mailto:beiptvplayer@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); return; }
+  btn.disabled = true; st.className = 'fstatus'; st.textContent = 'Sending…';
+  fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ access_key: '', subject: subject, from_name: 'BE IPTV Player website', email: from,
+      about: kind, tv: dev, message: msg }) })
+  .then(function (r) { return r.json(); })
+  .then(function (j) {
+    if (!j.success) throw 0;
+    f.reset(); st.className = 'fstatus ok'; st.textContent = 'Thanks, your message has been sent. We\'ll reply to ' + from + '.';
+  })
+  .catch(function () {
+    st.className = 'fstatus bad'; st.innerHTML = 'Sorry, that didn\'t send. Please try again, or email us at <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a>.';
+  })
+  .then(function () { btn.disabled = false; });
 });
+})();
 </script>
 
 <footer>© 2026 Mustafa Gashi, operating as BE IPTV Player · <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
