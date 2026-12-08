@@ -197,10 +197,10 @@ f.addEventListener('submit', function (e) {
   if (!msg || f.botcheck.checked) return;
   var subject = 'BE IPTV Player feedback: ' + kind + (dev === 'Not about a TV' ? '' : ' (' + dev + ')');
   var body = msg + '\n\n---\nAbout: ' + kind + '\nTV: ' + dev + '\nReply to: ' + from;
-  if (!'') { location.href = 'mailto:beiptvplayer@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); return; }
+  if (!'fea62518-2e10-494c-8ee2-9d5aec704ae1') { location.href = 'mailto:beiptvplayer@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); return; }
   btn.disabled = true; st.className = 'fstatus'; st.textContent = 'Sending…';
   fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ access_key: '', subject: subject, from_name: 'BE IPTV Player website', email: from,
+    body: JSON.stringify({ access_key: 'fea62518-2e10-494c-8ee2-9d5aec704ae1', subject: subject, from_name: 'BE IPTV Player website', email: from,
       about: kind, tv: dev, message: msg }) })
   .then(function (r) { return r.json(); })
   .then(function (j) {
