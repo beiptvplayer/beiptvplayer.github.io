@@ -15,7 +15,7 @@
 html{scrollbar-gutter:stable;overflow-y:scroll;background:var(--bg)}
 body{margin:0;background:transparent;   /* html paints the page colour, so the glow layer shows through */
  color:var(--fg);font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);will-change:transform;background:
  radial-gradient(40% 35% at 30% 22%,var(--g1),transparent 70%),radial-gradient(35% 30% at 70% 25%,var(--g2),transparent 70%),
  radial-gradient(30% 25% at 50% 60%,var(--g3),transparent 70%),
  radial-gradient(28% 45% at 2% 62%,var(--g2),transparent 70%),radial-gradient(28% 45% at 98% 78%,var(--g1),transparent 70%)}
@@ -32,7 +32,7 @@ main.home,body.home .barin{max-width:1280px}
  main.hastoc{max-width:1420px;display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:40px}body.hastoc .barin{max-width:1420px}
  main.hastoc>.doc{min-width:0}
  .toc{display:block;position:sticky;top:104px;align-self:start;max-height:calc(100vh - 124px);overflow:auto;padding:18px 16px;border-radius:18px;
-  background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  background:var(--card);border:1px solid var(--line)}
  .toc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px 10px}
  .toc a{display:block;padding:5px 10px;border-radius:10px;font-size:14.5px;line-height:1.35;color:var(--mut);text-decoration:none;border-left:3px solid transparent}
  .toc a:hover{color:var(--fg);background:var(--chip)}
@@ -40,8 +40,7 @@ main.home,body.home .barin{max-width:1280px}
  main.hastoc>.ttl{grid-column:2}main.hastoc>.side{grid-column:1;grid-row:2}main.hastoc>.doc{grid-column:2;grid-row:2}
  .side{display:block;position:sticky;top:104px;align-self:start}
  .side .toc{position:static;max-height:none;overflow:visible}
- .rcard{margin-top:12px;padding:16px 16px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ .rcard{margin-top:12px;padding:16px 16px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
  .rcard .rt{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
  .rk{display:flex;gap:12px;align-items:flex-start}.rk svg{width:46px;flex:none;height:auto}
  .rk ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.3}.rk li{margin:0 0 6px;display:grid;grid-template-columns:58px 1fr;gap:4px}.rk li b{font-size:13px;white-space:nowrap}
@@ -182,11 +181,11 @@ summary{cursor:pointer;font-weight:700;font-size:17px}details p{margin:10px 0 2p
  --gedge:rgba(255,255,255,.9);--ghi:inset 0 2px 0 rgba(255,255,255,1),inset 1.5px 0 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 24px rgba(255,255,255,.35),0 0 0 1px rgba(11,11,16,.06),0 18px 44px rgba(40,40,110,.12),0 2px 6px rgba(40,40,110,.05);--gchip:linear-gradient(to bottom,rgba(255,255,255,.9),rgba(255,255,255,.55))}}
 :root[data-theme=light]{--glass:linear-gradient(125deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.18) 36%,rgba(255,255,255,.06) 60%,rgba(255,255,255,.30) 100%),rgba(255,255,255,.16);
  --gedge:rgba(255,255,255,.9);--ghi:inset 0 2px 0 rgba(255,255,255,1),inset 1.5px 0 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 24px rgba(255,255,255,.35),0 0 0 1px rgba(11,11,16,.06),0 18px 44px rgba(40,40,110,.12),0 2px 6px rgba(40,40,110,.05);--gchip:linear-gradient(to bottom,rgba(255,255,255,.9),rgba(255,255,255,.55))}
+/* No backdrop blur on the cards (the glow behind is already soft, and blurring every card made scrolling stutter): only the cheap colour lift */
 section,.home section.hero,.note,.card,.plan,ol.steps li,details,.home .final,.cost,.paywith,.toc,.rcard{
- background:var(--glass);border-color:var(--gedge);box-shadow:var(--ghi);
- -webkit-backdrop-filter:blur(36px) saturate(1.9);backdrop-filter:blur(36px) saturate(1.9)}
+ background:var(--glass);border-color:var(--gedge);box-shadow:var(--ghi);-webkit-backdrop-filter:saturate(1.9);backdrop-filter:saturate(1.9)}
 .home section{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.home section.hero{background:var(--glass);border:1px solid var(--gedge);box-shadow:var(--ghi);-webkit-backdrop-filter:blur(36px) saturate(1.9);backdrop-filter:blur(36px) saturate(1.9)}
+.home section.hero{background:var(--glass);border:1px solid var(--gedge);box-shadow:var(--ghi);-webkit-backdrop-filter:saturate(1.9);backdrop-filter:saturate(1.9)}
 nav a:not(.on),.theme,.dlbtn.alt,.picker button:not(.on),.pt{background:var(--gchip);border-color:var(--gedge);box-shadow:var(--ghi)}
 header{box-shadow:inset 0 -1px 0 var(--gedge)}
 </style><script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head>
