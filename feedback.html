@@ -4,26 +4,50 @@
 <title>Feedback · BE IPTV Player</title><style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#08080b;--fg:#f2f2f5;--mut:rgba(242,242,245,.72);--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.11);
- --btn:#fff;--btnfg:#000;--chip:rgba(255,255,255,.08);--link:#9fc0ff;--g1:rgba(70,110,255,.22);--g2:rgba(150,80,220,.18);--g3:rgba(255,120,100,.10);
+ --btn:#fff;--btnfg:#000;--chip:rgba(255,255,255,.08);--link:#9fc0ff;--g1:rgba(70,110,255,.34);--g2:rgba(150,80,220,.28);--g3:rgba(255,120,100,.16);
  --shadow:0 24px 60px rgba(0,0,0,.55);--field:rgba(10,10,14,.45);--bar:rgba(8,8,11,.78)}
 @media (prefers-color-scheme: light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f6f6f9;--fg:#0b0b10;--mut:rgba(11,11,16,.68);--card:rgba(255,255,255,.75);--line:rgba(11,11,16,.10);
- --btn:#0b0b10;--btnfg:#fff;--chip:rgba(11,11,16,.06);--link:#2f5bd8;--g1:rgba(70,110,255,.16);--g2:rgba(150,80,220,.12);--g3:rgba(255,120,100,.10);
+ --btn:#0b0b10;--btnfg:#fff;--chip:rgba(11,11,16,.06);--link:#2f5bd8;--g1:rgba(70,110,255,.28);--g2:rgba(150,80,220,.22);--g3:rgba(255,120,100,.16);
  --shadow:0 20px 50px rgba(20,20,40,.18);--field:#fff;--bar:rgba(246,246,249,.82)}}
 :root[data-theme=light]{color-scheme:light;--bg:#f6f6f9;--fg:#0b0b10;--mut:rgba(11,11,16,.68);--card:rgba(255,255,255,.75);--line:rgba(11,11,16,.10);
- --btn:#0b0b10;--btnfg:#fff;--chip:rgba(11,11,16,.06);--link:#2f5bd8;--g1:rgba(70,110,255,.16);--g2:rgba(150,80,220,.12);--g3:rgba(255,120,100,.10);
+ --btn:#0b0b10;--btnfg:#fff;--chip:rgba(11,11,16,.06);--link:#2f5bd8;--g1:rgba(70,110,255,.28);--g2:rgba(150,80,220,.22);--g3:rgba(255,120,100,.16);
  --shadow:0 20px 50px rgba(20,20,40,.18);--field:#fff;--bar:rgba(246,246,249,.82)}
 html{scrollbar-gutter:stable;overflow-y:scroll;background:var(--bg)}
 body{margin:0;background:transparent;   /* html paints the page colour, so the glow layer shows through */
  color:var(--fg);font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
  radial-gradient(40% 35% at 30% 22%,var(--g1),transparent 70%),radial-gradient(35% 30% at 70% 25%,var(--g2),transparent 70%),
- radial-gradient(30% 25% at 50% 60%,var(--g3),transparent 70%)}
+ radial-gradient(30% 25% at 50% 60%,var(--g3),transparent 70%),
+ radial-gradient(28% 45% at 2% 62%,var(--g2),transparent 70%),radial-gradient(28% 45% at 98% 78%,var(--g1),transparent 70%)}
 /* The banner: full width across the top, stays in view while scrolling */
 header{position:sticky;top:0;z-index:5;margin:0 0 36px;background:var(--bar);border-bottom:1px solid var(--line);
  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
 .barin{max-width:1120px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 html{scroll-padding-top:96px}
 main{max-width:1120px;margin:0 auto;padding:0 22px 80px}
+main.home,body.home .barin{max-width:1280px}
+/* "On this page": a side menu on wide screens only (guide, download, privacy, terms) */
+.toc,.side{display:none}
+@media(min-width:1400px){
+ main.hastoc{max-width:1420px;display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:40px}body.hastoc .barin{max-width:1420px}
+ main.hastoc>.doc{min-width:0}
+ .toc{display:block;position:sticky;top:104px;align-self:start;max-height:calc(100vh - 124px);overflow:auto;padding:18px 16px;border-radius:18px;
+  background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ .toc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px 10px}
+ .toc a{display:block;padding:5px 10px;border-radius:10px;font-size:14.5px;line-height:1.35;color:var(--mut);text-decoration:none;border-left:3px solid transparent}
+ .toc a:hover{color:var(--fg);background:var(--chip)}
+ .toc a.on{color:var(--fg);font-weight:600;background:var(--chip);border-left-color:var(--link)}
+ main.hastoc>.ttl{grid-column:2}main.hastoc>.side{grid-column:1;grid-row:2}main.hastoc>.doc{grid-column:2;grid-row:2}
+ .side{display:block;position:sticky;top:104px;align-self:start}
+ .side .toc{position:static;max-height:none;overflow:visible}
+ .rcard{margin-top:12px;padding:16px 16px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ .rcard .rt{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+ .rk{display:flex;gap:12px;align-items:flex-start}.rk svg{width:46px;flex:none;height:auto}
+ .rk ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.3}.rk li{margin:0 0 6px;display:grid;grid-template-columns:58px 1fr;gap:4px}.rk li b{font-size:13px;white-space:nowrap}
+ .rk li span{color:var(--mut)}
+ .rcard a{display:inline-block;margin-top:4px;font-size:13.5px;font-weight:600;color:var(--link);text-decoration:none}
+ body:not([data-p=lg]):not([data-p=vega]) .rcard [data-p]:not([data-p~=fire]){display:none}}
 .brand{font-weight:800;letter-spacing:.08em;font-size:26px;line-height:1.1;color:var(--fg);text-decoration:none}
 .brand span{font-weight:400;opacity:.7;font-size:.55em;letter-spacing:.22em;margin-left:.3em;vertical-align:.18em}
 nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -151,22 +175,22 @@ summary{cursor:pointer;font-weight:700;font-size:17px}details p{margin:10px 0 2p
 
 /* Glass, like the app (webos/app/css/app.css .glass), toned down: a soft top-to-bottom sheen, a brighter edge,
    a thin highlight along the top, and a light frosted blur over the page's background glow. */
-:root{--glass:linear-gradient(to bottom,rgba(255,255,255,.085),rgba(255,255,255,.035) 55%,rgba(255,255,255,.02));
- --gedge:rgba(255,255,255,.15);--ghi:inset 0 1px 0 rgba(255,255,255,.10);
+:root{--glass:linear-gradient(125deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.08) 100%),rgba(255,255,255,.025);
+ --gedge:rgba(255,255,255,.2);--ghi:inset 0 1.5px 0 rgba(255,255,255,.22),inset 1px 0 0 rgba(255,255,255,.08),inset 0 0 24px rgba(255,255,255,.04),0 18px 44px rgba(0,0,0,.4);
  --gchip:linear-gradient(to bottom,rgba(255,255,255,.12),rgba(255,255,255,.05))}
-@media (prefers-color-scheme: light){:root:not([data-theme=dark]){--glass:linear-gradient(to bottom,rgba(255,255,255,.88),rgba(255,255,255,.62));
- --gedge:rgba(11,11,16,.09);--ghi:inset 0 1px 0 rgba(255,255,255,.95);--gchip:linear-gradient(to bottom,rgba(255,255,255,.9),rgba(255,255,255,.55))}}
-:root[data-theme=light]{--glass:linear-gradient(to bottom,rgba(255,255,255,.88),rgba(255,255,255,.62));
- --gedge:rgba(11,11,16,.09);--ghi:inset 0 1px 0 rgba(255,255,255,.95);--gchip:linear-gradient(to bottom,rgba(255,255,255,.9),rgba(255,255,255,.55))}
-section,.home section.hero,.note,.card,.plan,ol.steps li,details,.home .final,.cost,.paywith{
+@media (prefers-color-scheme: light){:root:not([data-theme=dark]){--glass:linear-gradient(125deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.18) 36%,rgba(255,255,255,.06) 60%,rgba(255,255,255,.30) 100%),rgba(255,255,255,.16);
+ --gedge:rgba(255,255,255,.9);--ghi:inset 0 2px 0 rgba(255,255,255,1),inset 1.5px 0 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 24px rgba(255,255,255,.35),0 0 0 1px rgba(11,11,16,.06),0 18px 44px rgba(40,40,110,.12),0 2px 6px rgba(40,40,110,.05);--gchip:linear-gradient(to bottom,rgba(255,255,255,.9),rgba(255,255,255,.55))}}
+:root[data-theme=light]{--glass:linear-gradient(125deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.18) 36%,rgba(255,255,255,.06) 60%,rgba(255,255,255,.30) 100%),rgba(255,255,255,.16);
+ --gedge:rgba(255,255,255,.9);--ghi:inset 0 2px 0 rgba(255,255,255,1),inset 1.5px 0 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 24px rgba(255,255,255,.35),0 0 0 1px rgba(11,11,16,.06),0 18px 44px rgba(40,40,110,.12),0 2px 6px rgba(40,40,110,.05);--gchip:linear-gradient(to bottom,rgba(255,255,255,.9),rgba(255,255,255,.55))}
+section,.home section.hero,.note,.card,.plan,ol.steps li,details,.home .final,.cost,.paywith,.toc,.rcard{
  background:var(--glass);border-color:var(--gedge);box-shadow:var(--ghi);
- -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+ -webkit-backdrop-filter:blur(36px) saturate(1.9);backdrop-filter:blur(36px) saturate(1.9)}
 .home section{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.home section.hero{background:var(--glass);border:1px solid var(--gedge);box-shadow:var(--ghi);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+.home section.hero{background:var(--glass);border:1px solid var(--gedge);box-shadow:var(--ghi);-webkit-backdrop-filter:blur(36px) saturate(1.9);backdrop-filter:blur(36px) saturate(1.9)}
 nav a:not(.on),.theme,.dlbtn.alt,.picker button:not(.on),.pt{background:var(--gchip);border-color:var(--gedge);box-shadow:var(--ghi)}
 header{box-shadow:inset 0 -1px 0 var(--gedge)}
 </style><script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head>
-<body><div class="glow"></div><header><div class="barin"><a class="brand" href="./" aria-label="BE IPTV Player home">BE IPTV<span>PLAYER</span></a>
+<body class=""><div class="glow"></div><header><div class="barin"><a class="brand" href="./" aria-label="BE IPTV Player home">BE IPTV<span>PLAYER</span></a>
 <div class="top"><nav><a href="./" class="">Home</a><a href="download.html" class="">Download</a><a href="guide.html" class="">Setup guide</a><a href="contact.html" class="">Contact</a><a href="privacy.html" class="">Privacy</a><a href="terms.html" class="">Terms</a></nav><button type="button" class="theme" id="theme" aria-label="Dark mode" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><i></i></button><script>(function(){var b=document.getElementById("theme"),r=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");function dark(){return r.dataset.theme?r.dataset.theme==="dark":m.matches}function sync(){b.setAttribute("aria-pressed",dark()?"true":"false");}b.addEventListener("click",function(){var t=dark()?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}sync();});if(m.addEventListener)m.addEventListener("change",sync);sync();})();</script></div></div></header><main class="">
 <h1>Suggestions &amp; feedback</h1><p class='updated'>Ideas, suggestions and feedback about BE IPTV Player: we read everything. Need help or have a question? <a href="contact.html">Contact us</a>.</p>
 
