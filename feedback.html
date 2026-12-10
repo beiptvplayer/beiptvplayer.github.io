@@ -119,12 +119,13 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px}
 .picker{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
 .picker button{font:inherit;font-weight:600;color:var(--fg);cursor:pointer;padding:10px 18px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
 .picker button.on{background:var(--btn);color:var(--btnfg);border-color:transparent}
-.picker button.all{font-weight:400;opacity:.75}
 .pt{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--fg);margin-right:4px;vertical-align:1px}
 div[data-p]>.pt{margin-bottom:8px}
 body[data-p] .pt{display:none}
-body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]){display:none}
+body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]),body[data-p=android] [data-p]:not([data-p~=android]){display:none}
+body[data-p=android] .rcard{display:none}
 .na{opacity:.4}
+footer .tm{margin:8px 0 0;font-size:12.5px}
 .rfig{margin:22px 0 4px;color:var(--fg)}.rfig svg{width:100%;max-width:620px;height:auto;display:block;font-family:inherit}
 /* home page */
 .home section{background:none;border:0;padding:0;margin:0 0 64px}
@@ -197,7 +198,7 @@ header{box-shadow:inset 0 -1px 0 var(--gedge)}
 <label>What is it about?
 <select name="kind"><option>An idea for a new feature</option><option>Make something better</option><option>Something isn't working</option><option>Something I like</option><option>Other feedback</option></select></label>
 <label>Which TV?
-<select name="device"><option>Fire TV</option><option>LG TV</option><option>Not about a TV</option></select></label>
+<select name="device"><option>Fire TV</option><option>LG TV</option><option>Google TV / Android TV</option><option>Not about a TV</option></select></label>
 <label>Your message
 <textarea name="msg" rows="7" required placeholder="Tell us your idea, or what happened and what you expected."></textarea></label>
 <label><span>Your email <span class="sm" style="font-weight:400">(so we can reply)</span></span>
@@ -243,5 +244,6 @@ f.addEventListener('submit', function (e) {
 })();
 </script>
 
-<footer>© 2026 Mustafa Gashi, operating as BE IPTV Player · <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+<footer>© 2026 Mustafa Gashi, operating as BE IPTV Player · <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
+<p class="tm">BE IPTV Player is an independent app. It isn't made, sponsored or endorsed by Amazon, LG, Google or any TV provider. Amazon, Fire TV, LG, webOS, Google TV, Android TV and Google Play are trademarks of their owners, used here only to say which devices the app works on.</p></footer>
 </main></body></html>
