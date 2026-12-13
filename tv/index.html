@@ -50,6 +50,9 @@ input:focus{outline:none;border-color:#fff}
 'use strict';
 // On the published site the relay is the Cloudflare Worker; a local test copy (plain http) uses its own server.
 var RELAY = location.protocol === 'http:' ? location.origin : 'https://beiptv-link.beiptvplayer.workers.dev';
+// A new QR code opens the same page with a different key after the #. A phone that already has the page open
+// may just switch to that tab without reloading, so the page would keep the old key: start again with the new one.
+window.addEventListener('hashchange', function () { location.reload(); });
 var h = location.hash.slice(1).split('.'), key = (h[0] || '').toLowerCase(), mac = (h[1] || '').toUpperCase();
 var $ = function (id) { return document.getElementById(id); };
 if (!/^[0-9a-f]{64}$/.test(key)) { $('nokey').classList.remove('hide'); }
