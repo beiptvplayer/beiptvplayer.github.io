@@ -1,1 +1,1 @@
-{"versionCode": 1, "versionName": "1.0"}
+{"versionCode": 2, "versionName": "1.0.1", "notes": ["Opening the app again no longer gets stuck on \"Loading channels\" when your provider's server stops answering.", "MAG portals: if the server doesn't answer, you're told within seconds instead of waiting.", "If your provider's server is slow, the loading screen now says so."], "sha256": "70a6c561ab554a846b86cdf42ccfebf53ae2e9a95fa6e56ceb750d6db066f28b"}
