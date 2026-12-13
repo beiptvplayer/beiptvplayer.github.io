@@ -26,7 +26,12 @@ header{position:sticky;top:0;z-index:5;margin:0 0 36px;background:var(--bar);bor
 html{scroll-padding-top:96px}
 main{max-width:1120px;margin:0 auto;padding:0 22px 80px}
 main.home,body.home .barin{max-width:1280px}
-.releases>li{margin-bottom:12px}.rdate{opacity:.7;font-weight:400}
+.rbox{margin:18px 0 6px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.rtop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px}.rbox h3{margin:0;font-size:16px}.rpart+.rpart{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}body[data-p] .rpart+.rpart{margin-top:0;padding-top:0;border-top:0}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.rhead:not(:empty){margin:0 0 8px}.rname{font-weight:600}
+.rpill{font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--chip);border:1px solid var(--line);color:var(--mut)}
+.rver{margin:8px 0 2px}.rbox ul{margin:4px 0 0;padding-left:20px}.rbox li{margin:0 0 4px}.rdate{opacity:.7;font-weight:400}
+.rbox details{margin-top:10px}.rbox summary{cursor:pointer;color:var(--link);font-size:14.5px}
 /* "On this page": a side menu on wide screens only (guide, download, privacy, terms) */
 .toc,.side{display:none}
 @media(min-width:1400px){
