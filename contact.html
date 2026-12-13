@@ -32,6 +32,7 @@ main.home,body.home .barin{max-width:1280px}
 @media(min-width:1400px){
  main.hastoc{max-width:1420px;display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:40px}body.hastoc .barin{max-width:1420px}
  main.hastoc>.doc{min-width:0}
+ main.hastoc>.doc::after{content:"";display:block;height:45vh}  /* room so the last sections can come up to the top when picked */
  .toc{display:block;position:sticky;top:104px;align-self:start;max-height:calc(100vh - 124px);overflow:auto;padding:18px 16px;border-radius:18px;
   background:var(--card);border:1px solid var(--line)}
  .toc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px 10px}
