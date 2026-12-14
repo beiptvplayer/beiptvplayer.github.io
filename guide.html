@@ -129,8 +129,8 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px}
 .pt{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--fg);margin-right:4px;vertical-align:1px}
 div[data-p]>.pt{margin-bottom:8px}
 body[data-p] .pt{display:none}
-body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]),body[data-p=android] [data-p]:not([data-p~=android]){display:none}
-body[data-p=android] .rcard{display:none}
+body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]),body[data-p=android] [data-p]:not([data-p~=android]),body[data-p=desktop] [data-p]:not([data-p~=desktop]){display:none}
+body[data-p=android] .rcard,body[data-p=desktop] .rcard{display:none}
 .na{opacity:.4}
 footer .tm{margin:8px 0 0;font-size:12.5px}
 .rfig{margin:22px 0 4px;color:var(--fg)}.rfig svg{width:100%;max-width:620px;height:auto;display:block;font-family:inherit}
@@ -454,7 +454,7 @@ bs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-pick')===(p|
 try{localStorage.setItem('guide-tv',p||'all');}catch(e){}}
 bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-pick'));});});
 var q=(location.search.match(/[?&]tv=(lg|fire|vega|android)/)||[])[1],saved=null;try{saved=localStorage.getItem('guide-tv');}catch(e){}
-var p=q||(saved&&saved!=='all'?saved:'')||'lg';set(p);   /* LG unless the visitor chose another */})();
+var p=q||(saved&&/^(lg|fire|vega|android)$/.test(saved)?saved:'')||'lg';set(p);   /* LG unless the visitor chose another */})();
 </script><div id="lb"><img alt=""></div><script>
 (function(){var lb=document.getElementById('lb'),im=lb.firstChild,shots=[].slice.call(document.querySelectorAll('a.shot')),at=-1;
 function show(i){at=(i+shots.length)%shots.length;im.src=shots[at].href;lb.classList.add('on');}
