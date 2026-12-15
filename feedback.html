@@ -131,6 +131,11 @@ div[data-p]>.pt{margin-bottom:8px}
 body[data-p] .pt{display:none}
 body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]),body[data-p=android] [data-p]:not([data-p~=android]),body[data-p=desktop] [data-p]:not([data-p~=desktop]){display:none}
 body[data-p=android] .rcard,body[data-p=desktop] .rcard{display:none}
+.fullbar{display:none;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:22px 0 10px;padding:16px 22px;border-radius:14px;border:1px solid var(--line);
+background:var(--card);color:var(--fg);font:inherit;font-weight:700;font-size:17px;text-align:left;cursor:pointer}
+.fullbar:hover{border-color:var(--mut)}.fullbar span{transition:transform .2s}.fullbar[aria-expanded=true] span{transform:rotate(180deg)}
+body[data-p=fire] .fullbar{display:flex}
+body[data-p=fire] #fullguide:not(.open){display:none}
 .na{opacity:.4}
 footer .tm{margin:8px 0 0;font-size:12.5px}
 .rfig{margin:22px 0 4px;color:var(--fg)}.rfig svg{width:100%;max-width:620px;height:auto;display:block;font-family:inherit}

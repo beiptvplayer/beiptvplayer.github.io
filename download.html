@@ -131,6 +131,11 @@ div[data-p]>.pt{margin-bottom:8px}
 body[data-p] .pt{display:none}
 body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]),body[data-p=android] [data-p]:not([data-p~=android]),body[data-p=desktop] [data-p]:not([data-p~=desktop]){display:none}
 body[data-p=android] .rcard,body[data-p=desktop] .rcard{display:none}
+.fullbar{display:none;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:22px 0 10px;padding:16px 22px;border-radius:14px;border:1px solid var(--line);
+background:var(--card);color:var(--fg);font:inherit;font-weight:700;font-size:17px;text-align:left;cursor:pointer}
+.fullbar:hover{border-color:var(--mut)}.fullbar span{transition:transform .2s}.fullbar[aria-expanded=true] span{transform:rotate(180deg)}
+body[data-p=fire] .fullbar{display:flex}
+body[data-p=fire] #fullguide:not(.open){display:none}
 .na{opacity:.4}
 footer .tm{margin:8px 0 0;font-size:12.5px}
 .rfig{margin:22px 0 4px;color:var(--fg)}.rfig svg{width:100%;max-width:620px;height:auto;display:block;font-family:inherit}
@@ -222,7 +227,7 @@ header{box-shadow:inset 0 -1px 0 var(--gedge)}
 <li>Choose <b>Get</b> (or <b>Download</b>). When it's finished, choose <b>Open</b>.</li>
 </ol>
 <p>Or, on your phone or computer: open the app's page on the Amazon website, choose your Fire TV under <b>Deliver to</b>, and it installs on the TV by itself.</p>
-<div class='rbox'><div class='rtop'><h3>What's new</h3></div><div class='rpart' data-p='fire'><div class='rhead'><span class='rname'>Fire TV (Fire OS)</span><span class='rpill soon'>Coming Tuesday 15 December 2026</span></div><div class='rver'><b>Version 1.0</b></div><ul><li>First release.</li></ul></div><div class='rpart' data-p='vega'><div class='rhead'><span class='rname'>Fire TV (Vega OS)</span><span class='rpill soon'>Coming soon</span></div><p class='sm'>Notes appear here once it's in its app store.</p></div></div></section>
+<div class='rbox'><div class='rtop'><h3>What's new</h3></div><div class='rpart' data-p='fire'><div class='rhead'><span class='rname'>Fire TV (Fire OS)</span><span class='rpill soon'>Coming this week</span></div><div class='rver'><b>Version 1.0</b></div><ul><li>First release.</li></ul></div><div class='rpart' data-p='vega'><div class='rhead'><span class='rname'>Fire TV (Vega OS)</span><span class='rpill soon'>Coming soon</span></div><p class='sm'>Notes appear here once it's in its app store.</p></div></div></section>
 
 <section id="lg" data-p="lg"><h2>LG TVs: LG Content Store</h2>
 <p>For LG smart TVs with webOS.</p>
