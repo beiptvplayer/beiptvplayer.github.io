@@ -111,6 +111,7 @@ ol{padding-left:22px;color:var(--mut)}ol li{margin:6px 0}
 .fb select option{color:#000}
 .fb button{align-self:flex-start;border:0;cursor:pointer;font:inherit;font-weight:700}
 .small{font-size:13px;color:var(--mut);margin:0}
+ul.small{padding-left:18px}.gpair{display:flex;flex-wrap:wrap;gap:0 24px}ul.small li{margin:3px 0}
 .dlbtn{display:inline-flex;align-items:center;justify-content:center;padding:13px 28px;border-radius:999px;background:var(--btn);color:var(--btnfg);font-weight:700;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s ease}
 .dlbtn:hover{transform:translateY(-2px)}
 .dlbtn.soon{background:var(--chip);color:var(--fg);border:1px solid var(--line);font-weight:600;opacity:.75;box-shadow:none}
@@ -131,6 +132,20 @@ div[data-p]>.pt{margin-bottom:8px}
 body[data-p] .pt{display:none}
 body[data-p=lg] [data-p]:not([data-p~=lg]),body[data-p=fire] [data-p]:not([data-p~=fire]),body[data-p=vega] [data-p]:not([data-p~=vega]),body[data-p=android] [data-p]:not([data-p~=android]),body[data-p=desktop] [data-p]:not([data-p~=desktop]){display:none}
 body[data-p=android] .rcard,body[data-p=desktop] .rcard{display:none}
+body[data-p=mobile] [data-p]:not([data-p~=mobile]),body[data-p=gp] [data-p]{display:none}
+body[data-p=mobile] .rcard,body[data-p=gp] .rcard{display:none}
+body[data-dev=phone] [data-dev=tablet],body[data-dev=tablet] [data-dev=phone]{display:none}
+.picker button small{display:block;font-size:11.5px;font-weight:500;opacity:.75;margin-top:1px}
+.subpick{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin:-2px 0 12px}
+body.gpopen .subpick{display:flex}
+.subpick span{font-size:14px;opacity:.8;margin-right:2px}
+.subpick button{font:inherit;font-size:14px;font-weight:600;color:var(--fg);cursor:pointer;padding:7px 16px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+.subpick button.on{background:var(--btn);color:var(--btnfg);border-color:transparent}
+.choosegp{display:none}body[data-p=gp] .choosegp{display:block}
+body[data-p=mobile] #fullguide>section:not(#help),body[data-p=gp] #fullguide>section,body[data-p=mobile] .fullbar,body[data-p=gp] .fullbar{display:none}
+body[data-p=mobile] #fullguide:not(.open){display:block}
+.mshot img{display:block;border-radius:14px;border:1px solid var(--line);height:auto}
+.mshot.port img{width:100%;max-width:280px}.mshot.land img{width:100%;max-width:640px}
 .fullbar{display:none;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:22px 0 10px;padding:16px 22px;border-radius:14px;border:1px solid var(--line);
 background:var(--card);color:var(--fg);font:inherit;font-weight:700;font-size:17px;text-align:left;cursor:pointer}
 .fullbar:hover{border-color:var(--mut)}.fullbar span{transition:transform .2s}.fullbar[aria-expanded=true] span{transform:rotate(180deg)}
