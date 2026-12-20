@@ -301,6 +301,18 @@ main.gdx>.ttl{grid-column:1 / -1}
 .gdx .toc a.pop{animation:tocpop .35s ease both}
 @keyframes tocpop{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.gdx .toc a.pop{animation:none}}
+/* phones: video controls in two rows, smaller text, step pictures full width */
+@media(max-width:600px){
+.gdx .gvwrap .ctl{flex-wrap:wrap!important;justify-content:center}
+.gdx .gvwrap .dots{order:9;flex:0 0 100%!important;margin-top:6px}
+.gdx .gvwrap .ctl button{font-size:14px!important;padding:6px 12px!important}
+.gdx .doc>section,.gdx #fullguide>section{padding:16px 16px!important}
+.gdx .doc section p,.gdx .doc section li{font-size:14.5px!important;line-height:1.45!important}
+.gdx .doc>section>h2,.gdx #fullguide>section>h2{font-size:19px!important}
+.gdx .doc section ol>li{padding-left:36px}
+.gdx .doc section ol>li figure{margin-left:-36px;margin-right:0}
+.gdx .doc section ol>li:not(:last-child)::after{display:none}
+}
 /* full guide button */
 .gdx .fullbar{justify-content:center;gap:10px;font-weight:700;font-size:16px;border-radius:18px;padding:16px 20px;
  border:2px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(95deg,#5b8cff 0%,#9b6bff 45%,#ff6fae 100%) border-box;box-shadow:0 12px 30px rgba(120,90,255,.18)}
