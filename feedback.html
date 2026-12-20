@@ -281,7 +281,7 @@ main.ctx{max-width:1040px}
 .ctx .fb .alt{margin:2px 0 0;text-align:center;font-size:13.5px;color:var(--mut)}
 
 /* three ways to get help */
-.ctx .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+.ctx .ways{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
 .ctx .ways a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;text-decoration:none;color:var(--fg);
  background:var(--glass,var(--card));border:1px solid var(--gedge,var(--line));box-shadow:var(--ghi,none);transition:transform .15s ease,box-shadow .15s ease}
 .ctx .ways a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(120,90,255,.18)}
@@ -289,7 +289,7 @@ main.ctx{max-width:1040px}
 .ctx .ways i svg{width:23px;height:23px}
 .ctx .ways b{display:block;font-size:16px;line-height:1.25}
 .ctx .ways span{display:block;font-size:13.5px;color:var(--mut);line-height:1.35;margin-top:2px}
-@media(max-width:760px){.ctx .ways{grid-template-columns:1fr}}
+@media(max-width:1100px){.ctx .ways{grid-template-columns:1fr 1fr}}@media(max-width:560px){.ctx .ways{grid-template-columns:1fr}}
 /* section headings with icons, and the form card stands out */
 .ctx .duo>section>h2{display:flex;align-items:center;gap:10px}
 .ctx .duo>section>h2 i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#fff;background:linear-gradient(95deg,#5b8cff 0%,#9b6bff 45%,#ff6fae 100%)}
@@ -364,7 +364,7 @@ f.addEventListener('submit', function (e) {
 })();
 </script>
 
-<footer>© 2026 Mustafa Gashi, operating as BE IPTV Player · <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
+<footer>© 2026 Mustafa Gashi, operating as BE IPTV Player · <a href="mailto:beiptvplayer@gmail.com">beiptvplayer@gmail.com</a> · <a href="feedback.html">Feedback</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
 <p class="tm">BE IPTV Player is an independent app. It isn't made, sponsored or endorsed by Amazon, LG, Google, Apple or any TV provider. Amazon, Fire TV, LG, webOS, Google TV, Android TV, Google Play, Apple and iOS are trademarks of their owners, used here only to say which devices the app works on.</p></footer>
 </main><script>(function(){var f=document.getElementById('fb');if(!f)return;var bs=[].slice.call(document.querySelectorAll('.topics button'));
 function mark(){bs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-kind')===f.kind.value);});}
