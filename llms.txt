@@ -1,0 +1,18 @@
+# BE IPTV Player
+
+> A media player for the TV subscription you already have: live TV with a TV guide, films and series, on Fire TV with Fire OS or Vega OS (such as the Fire TV Stick 4K Select). No channels are included.
+
+- Works on: Fire TV with Fire OS or Vega OS (such as the Fire TV Stick 4K Select).
+- Sign in with: Xtream Codes, an M3U playlist or a MAG portal, from your own TV provider.
+- In the app: live TV with a TV guide, films and series, favourites and Continue watching.
+- Price: free to download with a 7-day free trial, then £4.99 a month or £19.99 lifetime. Prices include VAT.
+- Not included: channels. You need your own subscription from a TV provider.
+
+## Links
+- [Get it on the Amazon Appstore](https://www.amazon.co.uk/dp/B0HVFNTCW2)
+- [Home page](https://beiptvplayer.github.io/)
+- [Setup guide](https://beiptvplayer.github.io/guide.html)
+- [Help](https://beiptvplayer.github.io/help.html)
+- [Privacy](https://beiptvplayer.github.io/privacy.html)
+- [Terms](https://beiptvplayer.github.io/terms.html)
+- [BE CCTV Viewer, our app for watching your own CCTV cameras on Fire TV](https://cctv.beiptvplayer.co.uk/)
